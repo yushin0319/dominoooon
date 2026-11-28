@@ -4,7 +4,7 @@
 
 ## 技術スタック
 
-TypeScript 5.9 + React 19 + Vite + Zustand + Tailwind CSS + shadcn/ui
+TypeScript 7 + React 19 + Vite 8 + Zustand + Tailwind CSS 4（パッケージ管理は bun）
 
 ## ディレクトリ構成
 
@@ -18,22 +18,23 @@ TypeScript 5.9 + React 19 + Vite + Zustand + Tailwind CSS + shadcn/ui
 ## コマンド
 
 ```bash
-npm run dev      # 開発サーバー :5173
-npm run build    # TypeScript 型チェック + Vite ビルド
-npm test         # vitest 実行
-npm run lint     # ESLint
+bun run dev      # 開発サーバー :5173
+bun run build    # TypeScript 型チェック + Vite ビルド
+bun run test     # vitest 実行
+bun run lint     # Biome
 ```
 
 ## テスト方針
 
-- **フレームワーク**: vitest（node 環境）
-- **テスト対象**: domain/ のゲームロジックが中心（247テスト）
+- **フレームワーク**: vitest 5（既定は node 環境、DOM が要るテストはファイル先頭で jsdom 指定）
+- **テスト対象**: domain/ のゲームロジックが中心
 - ドメインロジック → 単体テスト / ストア → 統合テスト
 - グローバル tdd-policy.md に従う
 - パスエイリアス: `@/` → `./src/`
 
 ## CI/CD
 
+- `ci.yml`: Biome / tsc / test / build（bun）
 - `deploy.yml`: main push 時に GitHub Pages 自動デプロイ
 - `gemini-review.yml`: shared-workflows 経由の PR レビュー
 
