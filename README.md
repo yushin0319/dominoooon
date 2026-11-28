@@ -6,50 +6,17 @@
 
 ## スタック
 
-- React 19 + TypeScript 7 + Vite 8
-- Tailwind CSS v4 + framer-motion + lucide-react
+- React + TypeScript + Vite
+- Tailwind CSS + framer-motion + lucide-react
 - 状態管理: Zustand（`persist` で localStorage に途中保存）
-- テスト: vitest 5 + @testing-library/react + jsdom
-- スタイルユーティリティ: clsx + tailwind-merge（`cn`）
-- Lint: Biome v2 / Husky + lint-staged
+- テスト: vitest + @testing-library/react + jsdom
+- Lint: Biome / Husky + lint-staged
 - パッケージマネージャ: bun
 
-## 構成
+## ドキュメント
 
-```
-src/
-  domain/                ゲームロジック（React 非依存）
-    card.ts              カード定義・効果
-    game.ts              ゲーム状態
-    turn.ts              ターン管理
-    player.ts            プレイヤー状態
-    supply.ts            供給エリア
-    shuffle.ts           シャッフル
-    effect/              効果実行エンジン（basic / attack / complex）
-    __tests__/           単体テスト（ai / components / hooks / lib / pages / stores にも __tests__/ あり。App 全体は src/__tests__/）
-  ai/                    AI 戦略
-    bigMoney.ts          Big Money（画面表示は「お金重視」）
-    bigMoneySmithy.ts    Big Money + Smithy（画面表示は「お金重視＋鍛冶屋」）
-    aiPendingResolver.ts 保留効果の AI 解決
-    aiTurn.ts            AI のターンを「アクション → 財宝 → 購入」の段階に分けて画面で順に見せる
-  stores/
-    gameStore.ts         Zustand ゲームストア（persist で途中保存）
-    gameSave.ts          途中保存の形式（localStorage キー `dominoooon:save`、読み込み時の検証）
-  components/            React UI（Hand / SupplyArea / PlayArea / TurnInfo / TurnBar / CardView /
-                         CardArt / PlayerStatus / GameLog / GameMenu / HowToPlay / PendingEffectUI /
-                         ConfirmDialog / ModalShell / ErrorBoundary）
-  hooks/                 useDialogKeyboard / useFocusFallback（キーボード操作）・
-                         usePrefersReducedMotion・useViewportWidth
-  pages/                 TitlePage / SetupPage / GamePage / ResultPage
-  constants/             カード名定数（cardNames）・効果ラベル（effectLabels）
-  lib/                   画面用の関数・React 非依存（utils = cn・カード効果テキスト / cardArt / setup / turnFlow /
-                         gameEnd / gameResult / playerStatus / handLayout / tooltip / focus 等）
-  types/                 TypeScript 型定義
-src/test-setup.ts        vitest のセットアップ（jest-dom マッチャーの型拡張）
-public/cards/            カードの絵（`<英語名の小文字・空白は _>.webp`）
-docs/cards.md            カード効果一覧（基本第二版・全カード）
-docs/card-art.md         カードの絵の作り方（ComfyUI の設定・各カードの題材）
-```
+- `docs/cards.md`: カード効果一覧（基本第二版・全カード）
+- `docs/card-art.md`: カードの絵の作り方（ComfyUI の設定・各カードの題材）
 
 ## 操作
 
