@@ -78,11 +78,7 @@ function isTextInput(target: EventTarget | null): boolean {
 
 // Game flow state machine
 type GameFlowState =
-  | 'player-turn'
-  | 'ai-turn'
-  | 'pending-effect'
-  | 'game-over'
-  | 'idle';
+  'player-turn' | 'ai-turn' | 'pending-effect' | 'game-over' | 'idle';
 
 function getGameFlowState(
   players: PlayerState[] | undefined,
